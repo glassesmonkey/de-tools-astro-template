@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { websiteConfig } from '../config/website';
+import { getToolsByCategory, getEnabledTools } from '../lib/tools';
+import { createWebsiteJsonLd, absoluteUrl } from '../lib/seo';
+
+const groups = getToolsByCategory();
+const allTools = getEnabledTools();
+const jsonLd = [
+  createWebsiteJsonLd(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Online-Rechner',
+    itemListElement: allTools.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.title,
+      url: absoluteUrl(`/${tool.slug}/`),
+    })),
+  },
+];
+---
+<BaseLayout title={websiteConfig.metadata.defaultTitle} description={websiteConfig.metadata.defaultDescription} canonicalPath="/" jsonLd={jsonLd}>
+  <main id="main" class="home-page">
+    <section class="home-hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Online-Rechner für Deutschland</p>
+          <h1>{websiteConfig.site.tagline}</h1>
+          <p class="hero-copy">{websiteConfig.site.description}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#rechner">Rechner ansehen</a>
+            <a class="button button-secondary" href={websiteConfig.legal.privacyUrl}>Datenschutz</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Vorteile">
+          <div>
+            <strong>Direkt nutzbar</strong>
+            <span>Keine Registrierung, keine App, keine unnötige Ablenkung.</span>
+          </div>
+          <div>
+            <strong>Deutsche Formate</strong>
+            <span>Komma, Euro, klare Begriffe und verständliche Beispiele.</span>
+          </div>
+          <div>
+            <strong>Performance-first</strong>
+            <span>Statische Seiten und nur kleine Skripte für die Rechner.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot position="homeInline" />
+
+    <section class="container tools-index" id="rechner" aria-labelledby="tools-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Übersicht</p>
+        <h2 id="tools-heading">Verfügbare Rechner</h2>
+        <p>Die Inhalte und Rechner werden über <code>src/config/tools.ts</code> konfiguriert.</p>
+      </div>
+
+      {groups.map(([category, tools]) => (
+        <section class="tool-category" aria-labelledby={`category-${category}`}>
+          <h3 id={`category-${category}`}>{category}</h3>
+          <div class="tool-grid">
+            {tools.map((tool) => (
+              <a class="tool-link-card" href={`/${tool.slug}/`}>
+                <span class="category-badge">{tool.category}</span>
+                <strong>{tool.shortTitle}</strong>
+                <p>{tool.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

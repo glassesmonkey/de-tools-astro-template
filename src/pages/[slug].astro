@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolWidget from '../components/ToolWidget.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { websiteConfig } from '../config/website';
+import { getEnabledTools, getRelatedTools } from '../lib/tools';
+import { createBreadcrumbJsonLd, createFaqJsonLd, createToolJsonLd } from '../lib/seo';
+import type { ToolConfig } from '../types/config';
+
+export function getStaticPaths() {
+  return getEnabledTools().map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolConfig;
+}
+
+const { tool } = Astro.props;
+const related = getRelatedTools(tool);
+const breadcrumbs = [
+  { name: websiteConfig.site.name, href: '/' },
+  { name: tool.shortTitle, href: `/${tool.slug}/` },
+];
+const jsonLd = [createToolJsonLd(tool), createFaqJsonLd(tool.faq), createBreadcrumbJsonLd(breadcrumbs)];
+---
+<BaseLayout title={tool.title} description={tool.description} canonicalPath={`/${tool.slug}/`} jsonLd={jsonLd}>
+  <main id="main" class="tool-page">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <section class="tool-hero">
+        <div>
+          <p class="eyebrow">{tool.category}</p>
+          <h1>{tool.title}</h1>
+          <p class="hero-copy">{tool.hero}</p>
+          <p>{tool.intro}</p>
+          {websiteConfig.features.showUpdatedDate && <p class="updated-note">Stand: {tool.updated}</p>}
+        </div>
+      </section>
+
+      <ToolWidget calculator={tool.calculator} />
+
+      <AdSlot position="afterTool" />
+
+      <div class="content-layout">
+        <article class="article-content">
+          {tool.content.map((section) => (
+            <section>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
+          ))}
+
+          <FAQ items={tool.faq} />
+
+          {websiteConfig.features.enableFeedbackApi && (
+            <section class="feedback-note">
+              <h2>Feedback</h2>
+              <p>Optional können Sie über <code>/api/feedback</code> eine einfache Feedback-Funktion anbinden.</p>
+            </section>
+          )}
+        </article>
+
+        <aside class="sidebar">
+          {websiteConfig.features.showRelatedTools && <RelatedTools tools={related} />}
+          <AdSlot position="sidebar" />
+        </aside>
+      </div>
+
+      <AdSlot position="inArticle" />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import { websiteConfig } from '../config/website';
+import type { CalculatorConfig } from '../types/config';
+
+interface Props {
+  calculator: CalculatorConfig;
+}
+
+const { calculator } = Astro.props;
+const serializedConfig = JSON.stringify(calculator).replace(/</g, '\\u003c');
+---
+<section class="tool-card" data-tool-widget>
+  <script type="application/json" data-tool-config set:html={serializedConfig}></script>
+
+  <form class="tool-form" novalidate>
+    <div class="tool-fields">
+      {calculator.fields.map((field) => (
+        <label class="field" for={`field-${field.key}`}>
+          <span class="field-label">{field.label}</span>
+          <span class="input-wrap">
+            {field.type === 'select' ? (
+              <select id={`field-${field.key}`} name={field.key} data-field-key={field.key} required={field.required}>
+                {(field.options || []).map((option) => (
+                  <option value={option.value} selected={String(option.value) === String(field.defaultValue)}>{option.label}</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id={`field-${field.key}`}
+                name={field.key}
+                data-field-key={field.key}
+                data-input-kind="number"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder={field.placeholder}
+                value={field.defaultValue}
+                required={field.required}
+                aria-describedby={field.help ? `help-${field.key}` : undefined}
+              />
+            )}
+            {field.suffix && <span class="input-suffix">{field.suffix}</span>}
+          </span>
+          {field.help && <span class="field-help" id={`help-${field.key}`}>{field.help}</span>}
+        </label>
+      ))}
+    </div>
+
+    <div class="form-errors" data-errors hidden role="alert"></div>
+
+    <div class="tool-actions">
+      <button class="button button-primary" type="submit">{calculator.submitLabel}</button>
+      <button class="button button-secondary" type="reset">{calculator.resetLabel}</button>
+    </div>
+  </form>
+
+  <section class="result-panel" data-result-panel hidden aria-live="polite" aria-labelledby="result-heading">
+    <div class="result-header">
+      <h2 id="result-heading">Ihr Ergebnis</h2>
+      {calculator.copyLabel && <button class="copy-button" type="button" data-copy-result>{calculator.copyLabel}</button>}
+    </div>
+    <dl class="result-list">
+      {calculator.results.map((result) => (
+        <div class:list={["result-row", { "result-row-primary": result.primary }]} data-result-row={result.key}>
+          <dt>{result.label}</dt>
+          <dd data-result-value={result.key}>-</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  {websiteConfig.features.showCalculationPrivacyNote && calculator.privacyNote && (
+    <p class="privacy-note">{calculator.privacyNote}</p>
+  )}
+</section>
+
+<script>
+  import '../scripts/tool-loader';
+</script>

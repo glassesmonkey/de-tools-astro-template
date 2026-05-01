@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f8fb"/>
+  <rect x="96" y="86" width="1008" height="458" rx="28" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="140" y="220" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="64" font-weight="700" fill="#1f2933">RechnerWerk</text>
+  <text x="140" y="300" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" fill="#475467">Schnelle Rechner und einfache Tools für Deutschland</text>
+  <rect x="140" y="370" width="300" height="78" rx="14" fill="#005ea8"/>
+  <text x="180" y="421" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Jetzt berechnen</text>
+</svg>

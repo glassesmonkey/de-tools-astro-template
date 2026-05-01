@@ -1,0 +1,26 @@
+{
+  "name": "de-tools-astro-template",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.29.2",
+  "type": "module",
+  "description": "Config-driven Astro + Cloudflare Pages template for German utility/tool sites.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cf:dev": "pnpm run build && wrangler pages dev dist --compatibility-date=2026-05-01",
+    "cf:deploy": "pnpm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "astro": "^6.1.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.81.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,37 @@
+---
+import { websiteConfig } from '../config/website';
+import type { AdPosition } from '../types/config';
+
+interface Props {
+  position: AdPosition;
+  class?: string;
+}
+
+const { position, class: className = '' } = Astro.props;
+const slot = websiteConfig.ads.slots[position];
+const hasAdsClient = websiteConfig.ads.adsenseClient.startsWith('ca-pub-') && !websiteConfig.ads.adsenseClient.includes('X');
+const shouldRenderAd = websiteConfig.ads.enabled && hasAdsClient && slot?.enabled && slot.slot;
+const showDevPlaceholder = import.meta.env.DEV && slot?.enabled;
+const minHeight = websiteConfig.ads.reserveSpace && slot?.minHeight ? `${slot.minHeight}px` : undefined;
+const adPushScript = `(window.adsbygoogle = window.adsbygoogle || []).push({});`;
+---
+{(shouldRenderAd || showDevPlaceholder) && (
+  <section class:list={["ad-slot", `ad-slot-${position}`, className]} style={minHeight ? `min-height: ${minHeight}` : undefined} aria-label={websiteConfig.ads.label}>
+    <span class="ad-label">{websiteConfig.ads.label}</span>
+    {shouldRenderAd ? (
+      <>
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-client={websiteConfig.ads.adsenseClient}
+          data-ad-slot={slot.slot}
+          data-ad-format={slot.format || 'auto'}
+          data-full-width-responsive="true"
+        ></ins>
+        <script is:inline set:html={adPushScript}></script>
+      </>
+    ) : (
+      <div class="ad-placeholder">AdSense placeholder: {position}</div>
+    )}
+  </section>
+)}

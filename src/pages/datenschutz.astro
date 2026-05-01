@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteConfig } from '../config/website';
+---
+<BaseLayout title="Datenschutzerklärung" description="Datenschutzerklärung für diese Website." canonicalPath="/datenschutz/" noindex={true}>
+  <main id="main" class="legal-page">
+    <div class="container narrow">
+      <h1>Datenschutzerklärung</h1>
+      <p class="notice-box">TODO: Diese Datenschutzerklärung ist nur ein technischer Platzhalter und keine Rechtsberatung. Vor dem Livegang an Tracking, Hosting, AdSense und CMP anpassen.</p>
+
+      <h2>Verantwortlicher</h2>
+      <p>{websiteConfig.legal.ownerName}<br />E-Mail: <a href={`mailto:${websiteConfig.legal.contactEmail}`}>{websiteConfig.legal.contactEmail}</a></p>
+
+      <h2>Hosting</h2>
+      <p>Diese Website kann über Cloudflare Pages ausgeliefert werden. Beim Aufruf werden technisch notwendige Zugriffsdaten verarbeitet, um die Website bereitzustellen.</p>
+
+      <h2>Rechnerfunktionen</h2>
+      <p>Die Beispiel-Rechner verarbeiten Eingaben lokal im Browser. Es findet in der Standardkonfiguration keine Speicherung der eingegebenen Werte statt.</p>
+
+      <h2>Werbung und Analyse</h2>
+      <p>AdSense und Analytics sind in der Standardkonfiguration deaktiviert. Wenn Sie diese Dienste aktivieren, müssen Sie diese Abschnitte konkret ergänzen und eine passende Einwilligungslösung integrieren.</p>
+    </div>
+  </main>
+</BaseLayout>

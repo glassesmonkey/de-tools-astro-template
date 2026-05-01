@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteConfig } from '../config/website';
+---
+<BaseLayout title="Impressum" description="Impressum und Anbieterkennzeichnung." canonicalPath="/impressum/" noindex={true}>
+  <main id="main" class="legal-page">
+    <div class="container narrow">
+      <h1>Impressum</h1>
+      <p class="notice-box">TODO: Diese Seite ist ein Platzhalter. Vor dem Livegang echte Betreiberangaben eintragen und rechtlich prüfen lassen.</p>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>{websiteConfig.legal.ownerName}</p>
+      <p>
+        Musterstraße 1<br />
+        10115 Berlin<br />
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>E-Mail: <a href={`mailto:${websiteConfig.legal.contactEmail}`}>{websiteConfig.legal.contactEmail}</a></p>
+
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>TODO: Name und Anschrift eintragen.</p>
+    </div>
+  </main>
+</BaseLayout>

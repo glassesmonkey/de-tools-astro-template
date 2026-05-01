@@ -1,0 +1,28 @@
+---
+import { websiteConfig } from '../config/website';
+
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${websiteConfig.site.name} Startseite`}>
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-text">
+        <strong>{websiteConfig.site.shortName}</strong>
+        <small>{websiteConfig.site.tagline}</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      {websiteConfig.navigation.main.map((item) => (
+        <a
+          href={item.href}
+          aria-current={currentPath === item.href ? 'page' : undefined}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noreferrer' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

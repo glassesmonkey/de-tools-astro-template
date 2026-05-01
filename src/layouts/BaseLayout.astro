@@ -1,0 +1,92 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { websiteConfig } from '../config/website';
+import { absoluteUrl, buildTitle, jsonLdScript } from '../lib/seo';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: unknown[];
+}
+
+const {
+  title,
+  description = websiteConfig.metadata.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  ogImage = websiteConfig.metadata.ogImage,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const pageTitle = buildTitle(title);
+const canonical = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(ogImage);
+const hasAdsClient = websiteConfig.ads.adsenseClient.startsWith('ca-pub-') && !websiteConfig.ads.adsenseClient.includes('X');
+const adsEnabled = websiteConfig.ads.enabled && hasAdsClient;
+const adsScriptUrl = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${websiteConfig.ads.adsenseClient}`;
+const lazyAdLoader = `(() => {
+  if (window.__rwAdsLoaderInstalled) return;
+  window.__rwAdsLoaderInstalled = true;
+  const loadAds = () => {
+    if (window.__rwAdsLoaded) return;
+    window.__rwAdsLoaded = true;
+    const script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = '${adsScriptUrl}';
+    document.head.appendChild(script);
+  };
+  ['pointerdown', 'keydown', 'scroll'].forEach((eventName) => {
+    window.addEventListener(eventName, loadAds, { once: true, passive: true });
+  });
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadAds, { timeout: 3500 });
+  } else {
+    window.setTimeout(loadAds, 2500);
+  }
+})();`;
+const cfBeacon = websiteConfig.analytics.cloudflareWebAnalyticsToken
+  ? `{"token":"${websiteConfig.analytics.cloudflareWebAnalyticsToken}"}`
+  : '';
+---
+<!doctype html>
+<html lang={websiteConfig.site.language} data-theme={websiteConfig.ui.defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content={websiteConfig.ui.accentColor} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={websiteConfig.site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {jsonLd.map((item) => <script type="application/ld+json" set:html={jsonLdScript(item)} />)}
+    {adsEnabled && !websiteConfig.ads.lazyLoad && <script async src={adsScriptUrl} crossorigin="anonymous"></script>}
+    {adsEnabled && websiteConfig.ads.lazyLoad && <script is:inline set:html={lazyAdLoader}></script>}
+    {websiteConfig.analytics.plausibleDomain && <script defer data-domain={websiteConfig.analytics.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+    {cfBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={cfBeacon}></script>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>

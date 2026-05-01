@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteConfig } from '../config/website';
+---
+<BaseLayout title="Cookie-Einstellungen" description="Cookie- und Einwilligungseinstellungen." canonicalPath="/cookie-einstellungen/" noindex={true}>
+  <main id="main" class="legal-page">
+    <div class="container narrow">
+      <h1>Cookie-Einstellungen</h1>
+      <p class="notice-box">TODO: Platzhalter für Ihre CMP oder Cookie-Einstellungen.</p>
+      <p>{websiteConfig.consent.note}</p>
+      <p>Technisch notwendige Funktionen sollten von optionalen Diensten wie Analyse oder personalisierter Werbung getrennt werden.</p>
+    </div>
+  </main>
+</BaseLayout>

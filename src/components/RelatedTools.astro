@@ -1,0 +1,24 @@
+---
+import type { ToolConfig } from '../types/config';
+
+interface Props {
+  tools: ToolConfig[];
+}
+
+const { tools } = Astro.props;
+---
+{tools.length > 0 && (
+  <section class="related-tools" aria-labelledby="related-heading">
+    <h2 id="related-heading">Weitere Rechner</h2>
+    <ul>
+      {tools.map((tool) => (
+        <li>
+          <a href={`/${tool.slug}/`}>
+            <span>{tool.shortTitle}</span>
+            <small>{tool.description}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
