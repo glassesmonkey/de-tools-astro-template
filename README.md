@@ -1,6 +1,6 @@
 # DE Tools Astro Template
 
-一个面向德国用户的轻量工具站模板，技术栈是 **Astro + TypeScript + 原生 CSS + Cloudflare Pages Functions**。
+一个面向德国用户的轻量工具站模板，技术栈是 **Astro + TypeScript + 原生 CSS + Cloudflare Workers Static Assets**。
 
 设计目标：
 
@@ -38,24 +38,24 @@ pnpm build
 pnpm preview
 ```
 
-Cloudflare Pages 本地预览：
+Cloudflare Workers 本地预览：
 
 ```bash
 pnpm cf:dev
 ```
 
-Cloudflare Pages 部署：
+Cloudflare Workers 部署：
 
 ```bash
 pnpm cf:deploy
 ```
 
-也可以在 Cloudflare Pages 控制台连接 Git 仓库：
+也可以在 Cloudflare Workers 控制台连接 Git 仓库：
 
 ```txt
 Build command: pnpm build
-Build output directory: dist
 Root directory: /
+Deploy command: pnpm exec wrangler deploy
 Node version: 22.12.0+
 ```
 
@@ -154,12 +154,12 @@ ads: {
 
 上线前必须替换成你的真实信息。这不是法律意见。
 
-## Cloudflare Pages Functions
+## Cloudflare Workers API
 
-示例函数：
+示例 API：
 
 ```txt
-functions/api/feedback.ts
+src/worker.ts
 ```
 
 请求：
@@ -170,7 +170,7 @@ curl -X POST https://your-domain.de/api/feedback \
   -d '{"tool":"mehrwertsteuer-rechner","message":"Sehr hilfreich"}'
 ```
 
-这个函数没有数据库，仅返回 JSON。你可以把它扩展为写入 Cloudflare KV / D1 / R2 或转发到邮件服务。
+这个 Worker API 没有数据库，仅返回 JSON。你可以把它扩展为写入 Cloudflare KV / D1 / R2 或转发到邮件服务。
 
 ## 性能策略
 
@@ -192,8 +192,8 @@ src/
   lib/               SEO、URL、工具辅助函数
   pages/             Astro 页面和 XML/TXT endpoint
   scripts/           客户端工具脚本
+  worker.ts          Cloudflare Workers API 入口
   styles/            全局 CSS
   types/             配置类型
-functions/           Cloudflare Pages Functions
 public/              静态资源和 Cloudflare _headers
 ```

@@ -4,19 +4,19 @@
   "private": true,
   "packageManager": "pnpm@10.29.2",
   "type": "module",
-  "description": "Config-driven Astro + Cloudflare Pages template for German utility/tool sites.",
+  "description": "Config-driven Astro + Cloudflare Workers template for German utility/tool sites.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "cf:dev": "pnpm run build && wrangler pages dev dist --compatibility-date=2026-05-01",
-    "cf:deploy": "pnpm run build && wrangler pages deploy dist"
+    "cf:dev": "pnpm run build && wrangler dev",
+    "cf:deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
     "astro": "^6.1.8"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "latest",
+    "@types/node": "^25.6.0",
     "typescript": "^5.8.3",
     "wrangler": "^4.81.1"
   },
